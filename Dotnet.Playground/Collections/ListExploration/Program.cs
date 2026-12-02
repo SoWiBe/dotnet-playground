@@ -11,6 +11,9 @@ public class Program
             _initial.Add(i);
             Console.WriteLine($"Add: {i} \nCount: {_initial.Count} \nCapacity: {_initial.Capacity}");
         }
+
+        _initial.Capacity = 40;
+        _initial.Insert(22, 1); // error, because value couldnt be more than list.count
     }
 
     public class Part : IEquatable<Part>

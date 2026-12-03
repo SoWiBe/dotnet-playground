@@ -12,8 +12,6 @@
       <Folder Include="Architecture\" />
       <Folder Include="Concurrency\" />
       <Folder Include="Memory\" />
-      <Folder Include="Perfomance\" />
-      <Folder Include="SourceCodeExploration\" />
       <Folder Include="Sql\" />
     </ItemGroup>
 

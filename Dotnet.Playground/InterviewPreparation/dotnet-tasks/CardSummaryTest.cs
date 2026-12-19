@@ -79,4 +79,41 @@ public class CardSummaryTest
         Assert.Equal(10, actual.Discount);
         Assert.Equal(2, actual.ItemCount);
     }
+    
+    [Fact]
+    public void CalculateArrWithDiscountOne()
+    {
+        // arrange
+        CartItem[] cartItems =
+        [
+            new CartItem()
+            {
+                Price = 500m,
+                Discounted = false,
+                IsAlcohol = false,
+                Quantity = 3,
+                Name = "eliksir",
+                Sku = "ide1"
+            },
+            new CartItem()
+            {
+                Price = 500m,
+                Discounted = false,
+                IsAlcohol = true,
+                Quantity = 3,
+                Name = "eliksir",
+                Sku = "ide1"
+            },
+        ];
+        
+        // act
+        var actual = CartSummary.Calculate(cartItems);
+        
+        // assert
+        Assert.Equal(3000m, actual.Subtotal);
+        Assert.Equal(2850m, actual.Total);
+        Assert.Equal(1, actual.DiscountedItemCount);
+        Assert.Equal(10, actual.Discount);
+        Assert.Equal(2, actual.ItemCount);
+    }
 }

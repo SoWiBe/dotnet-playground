@@ -4,16 +4,18 @@ public class Tariff
 {
     public static int FindPrice(int[] prices, int minPrice)
     {
-        var left = 0;
         var right = prices.Length - 1;
+        var bestResult = prices[^1];
 
-        while (left != right)
+        for (var left = 0; left < prices.Length; left++)
         {
             var middle = left + (right - left) / 2;
-            
-            if (prices[middle] >= minPrice)
-                return prices[middle];
 
+            if (prices[middle] >= minPrice)
+            {
+                if (prices[middle] < bestResult) bestResult = prices[middle];
+            }
+    
             if (prices[middle] < minPrice)
             {
                 left = middle + 1;
@@ -24,6 +26,6 @@ public class Tariff
             }
         }
 
-        return -1;
+        return bestResult;
     }
 }

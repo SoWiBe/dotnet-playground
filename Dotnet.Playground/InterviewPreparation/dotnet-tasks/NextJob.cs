@@ -8,7 +8,7 @@ public static class NextJob
     {
         if (scheduledTime.Length == 0) return 0;
 
-        var bestRequestedTime = -1;
+        var bestIndex = -1;
         var left = 0;
         var right = scheduledTime.Length - 1;
         
@@ -19,7 +19,7 @@ public static class NextJob
 
             if (scheduledTime[middle] >= requestedTime)
             {
-                bestRequestedTime = scheduledTime[middle];
+                bestIndex = middle;
             }
 
             if (scheduledTime[middle] < requestedTime)
@@ -33,6 +33,6 @@ public static class NextJob
             }
         }
 
-        return bestRequestedTime == -1 ? scheduledTime.Length : bestRequestedTime;
+        return bestIndex == -1 ? scheduledTime.Length : bestIndex;
     }
 }

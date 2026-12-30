@@ -20,6 +20,7 @@ public static class NextJob
             if (scheduledTime[middle] >= requestedTime)
             {
                 bestIndex = middle;
+                right = middle - 1;
             }
 
             if (scheduledTime[middle] < requestedTime)
